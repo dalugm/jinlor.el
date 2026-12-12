@@ -106,13 +106,15 @@
                            secondary)))
         (disable-theme theme)))))
 
-(ert-deftest jinlor-eva-code-roles-meet-normal-text-contrast ()
-  (dolist (theme '(jinlor-eva-00 jinlor-eva-01 jinlor-eva-02))
+(ert-deftest jinlor-code-roles-meet-normal-text-contrast ()
+  (dolist (theme jinlor-items)
     (load-theme theme t)
     (unwind-protect
         (let ((background
                (modus-themes-get-color-value 'bg-main nil theme)))
-          (dolist (role '(preprocessor rx-construct))
+          (dolist (role '(fg-main fg-dim builtin comment constant docstring docmarkup
+                          fnname keyword preprocessor property rx-backslash rx-construct
+                          string type variable warning))
             (should (>= (modus-themes-contrast
                          (modus-themes-get-color-value role nil theme)
                          background)
